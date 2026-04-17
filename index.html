@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kode Klasifikasi Arsip KPU</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #f7f9fc;
+    --border: #e2e8f0;
+    --primary: #003087;
+    --primary-light: #0047bb;
+    --accent: #e8b800;
+    --accent2: #cc0000;
+    --text: #1a2332;
+    --text-muted: #5a6a80;
+    --text-light: #8a9ab0;
+    --shadow: 0 2px 12px rgba(0,48,135,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,48,135,0.14);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #001a5c 0%, #003087 60%, #0047bb 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 400px; height: 200px;
+    border-radius: 50%;
+    background: rgba(232,184,0,0.08);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 28px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-circle {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #f5c800);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 26px;
+    box-shadow: 0 4px 20px rgba(232,184,0,0.4);
+  }
+  .header-text h1 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .header-text p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-offline {
+    margin-left: auto;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 28px 24px 48px;
+  }
+
+  /* SEARCH BOX */
+  .search-wrap {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+  .search-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-input-wrap {
+    position: relative;
+  }
+  .search-icon {
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 18px;
+    pointer-events: none;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    font-size: 1rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface2);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  #searchInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0,48,135,0.1);
+    background: #fff;
+  }
+  #searchInput::placeholder { color: var(--text-light); font-weight: 400; }
+
+  .clear-btn {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    background: var(--border);
+    border: none;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: background 0.2s;
+  }
+  .clear-btn:hover { background: #d0d7e2; }
+  .clear-btn.visible { display: flex; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .result-count {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .result-count span { color: var(--primary); font-weight: 800; }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* RESULTS */
+  #results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    animation: fadeIn 0.2s ease both;
+  }
+  .result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(0,48,135,0.2);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .code-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    background: linear-gradient(135deg, #001a5c, #003087);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(0,48,135,0.25);
+    min-width: 80px;
+    text-align: center;
+  }
+  .code-badge.sub { background: linear-gradient(135deg, #0047bb, #0066dd); }
+  .code-badge.sub2 { background: linear-gradient(135deg, #1a72e8, #3a8ff0); }
+  .result-info { flex: 1; min-width: 0; }
+  .result-ket {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .result-ket mark {
+    background: rgba(232,184,0,0.35);
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+  .result-category {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-light);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state h3 { font-size: 1rem; color: var(--text-muted); margin-bottom: 6px; }
+  .empty-state p { font-size: 0.85rem; }
+
+  /* WELCOME STATE */
+  .welcome-state {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .welcome-state .icon { font-size: 52px; margin-bottom: 14px; }
+  .welcome-state h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .welcome-state p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .category-chips {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 8px; margin-top: 20px;
+  }
+  .chip {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Mono', monospace;
+  }
+  .chip:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .header-inner { flex-wrap: wrap; }
+    .badge-offline { margin-left: 0; }
+    .result-card { flex-direction: column; gap: 10px; }
+    .code-badge { align-self: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle">🗳️</div>
+    <div class="header-text">
+      <h1>Kode Klasifikasi Arsip KPU</h1>
+      <p>Komisi Pemilihan Umum — Sistem Pencarian Kode Arsip</p>
+    </div>
+    <div class="badge-offline">✓ Offline</div>
+  </div>
+</header>
+
+<main>
+  <div class="search-wrap">
+    <div class="search-label">
+      🔍 Cari Kode Klasifikasi
+    </div>
+    <div class="search-input-wrap">
+      <span class="search-icon">🔎</span>
+      <input type="text" id="searchInput"
+        placeholder="Ketik kata kunci... cth: pemilu, anggaran, kepegawaian"
+        autocomplete="off" spellcheck="false">
+      <button class="clear-btn" id="clearBtn" title="Hapus">✕</button>
+    </div>
+  </div>
+
+  <div class="stats-bar" id="statsBar" style="display:none">
+    <div class="result-count" id="resultCount"></div>
+    <div class="filter-tabs" id="filterTabs"></div>
+  </div>
+
+  <div id="results">
+    <div class="welcome-state">
+      <div class="icon">📂</div>
+      <h3>349 Kode Klasifikasi Arsip Tersedia</h3>
+      <p>Ketik kata kunci di kolom pencarian untuk menemukan<br>kode klasifikasi arsip yang Anda butuhkan.</p>
+      <div class="category-chips" id="categoryChips"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Kode Klasifikasi Arsip KPU &mdash; Data tertanam, dapat digunakan secara offline
+</footer>
+
+<script>
+const DATABASE = [{"kode": "PP.01", "keterangan": "Perencanaan Program dan Anggaran"}, {"kode": "PP.01.1", "keterangan": "Pemilu"}, {"kode": "PP.01.2", "keterangan": "Pemilihan"}, {"kode": "PP.02", "keterangan": "Penataan Organisasi"}, {"kode": "PP.02.1", "keterangan": "Pemilu"}, {"kode": "PP.02.2", "keterangan": "Pemilihan"}, {"kode": "PP.03", "keterangan": "Pendaftaran Pemantau dan Pemantauan"}, {"kode": "PP.03.1", "keterangan": "Pemilu"}, {"kode": "PP.03.2", "keterangan": "Pemilihan"}, {"kode": "PP.04", "keterangan": "Pembentukan Badan Penyelenggara"}, {"kode": "PP.04.1", "keterangan": "Pemilu"}, {"kode": "PP.04.2", "keterangan": "Pemilihan"}, {"kode": "PP.05", "keterangan": "Rapat Kerja dan Rapat Koordinasi di Setiap Tingkatan"}, {"kode": "PP.05.1", "keterangan": "Pemilu"}, {"kode": "PP.05.2", "keterangan": "Pemilihan"}, {"kode": "PP.06", "keterangan": "Sosialisasi, Bimbingan Teknis, Penyuluhan, Publikasi, dan Pendidikan Pemilih"}, {"kode": "PP.06.1", "keterangan": "Pemilu"}, {"kode": "PP.06.2", "keterangan": "Pemilihan"}, {"kode": "PP.07", "keterangan": "Pengelolaan Data dan Informasi"}, {"kode": "PP.07.1", "keterangan": "Pemilu"}, {"kode": "PP.07.2", "keterangan": "Pemilihan"}, {"kode": "PP.08", "keterangan": "Logistik Penyelenggaraan Pemilu"}, {"kode": "PP.08.1", "keterangan": "Pengelolaan Data dan Dokumentasi Kebutuhan Sarana Pemilu"}, {"kode": "PP.08.2", "keterangan": "Standar Barang/Jasa Sarana dan Prasarana Pemilu"}, {"kode": "PP.08.3", "keterangan": "Administrasi dan Alokasi Sarana dan Prasarana Pemilu"}, {"kode": "PP.08.4", "keterangan": "Distribusi Sarana dan Prasarana Pemilu (Angkutan Reguler/Non Reguler)"}, {"kode": "PP.08.5", "keterangan": "Penyimpanan Sarana Pemilu"}, {"kode": "PP.09", "keterangan": "Logistik Penyelenggaraan Pemilihan"}, {"kode": "PP.09.1", "keterangan": "Pengelolaan Data dan Dokumentasi Kebutuhan Sarana Pemilihan"}, {"kode": "PP.09.2", "keterangan": "Standar Barang/Jasa Sarana dan Prasarana Pemilihan"}, {"kode": "PP.09.3", "keterangan": "Administrasi dan Alokasi Sarana dan Prasarana Pemilihan"}, {"kode": "PP.09.4", "keterangan": "Distribusi Sarana dan Prasarana Pemilihan (Angkutan Reguler/Non Reguler)"}, {"kode": "PP.09.5", "keterangan": "Penyimpanan Sarana Pemilihan"}, {"kode": "PP.05", "keterangan": "Rapat Kerja dan Rapat Koordinasi di Setiap Tingkatan"}, {"kode": "PP.05.1", "keterangan": "Pemilu"}, {"kode": "PP.05.2", "keterangan": "Pemilihan"}, {"kode": "PP.06", "keterangan": "Sosialisasi, Bimbingan Teknis, Penyuluhan, Publikasi, dan Pendidikan Pemilih"}, {"kode": "PP.06.1", "keterangan": "Pemilu"}, {"kode": "PP.06.2", "keterangan": "Pemilihan"}, {"kode": "PP.07", "keterangan": "Pengelolaan Data dan Informasi"}, {"kode": "PP.07.1", "keterangan": "Pemilu"}, {"kode": "PP.07.2", "keterangan": "Pemilihan"}, {"kode": "PP.08", "keterangan": "Logistik Penyelenggaraan Pemilu"}, {"kode": "PP.08.1", "keterangan": "Pengelolaan Data dan Dokumentasi Kebutuhan Sarana Pemilu"}, {"kode": "PP.08.2", "keterangan": "Standar Barang/Jasa Sarana dan Prasarana Pemilu"}, {"kode": "PP.08.3", "keterangan": "Administrasi dan Alokasi Sarana dan Prasarana Pemilu"}, {"kode": "PP.08.4", "keterangan": "Distribusi Sarana dan Prasarana Pemilu (Angkutan Reguler/Non Reguler)"}, {"kode": "PP.08.5", "keterangan": "Penyimpanan Sarana Pemilu"}, {"kode": "PP.09", "keterangan": "Logistik Penyelenggaraan Pemilihan"}, {"kode": "PP.09.1", "keterangan": "Pengelolaan Data dan Dokumentasi Kebutuhan Sarana Pemilihan"}, {"kode": "PP.09.2", "keterangan": "Standar Barang/Jasa Sarana dan Prasarana Pemilihan"}, {"kode": "PP.09.3", "keterangan": "Administrasi dan Alokasi Sarana dan Prasarana Pemilihan"}, {"kode": "PP.09.4", "keterangan": "Distribusi Sarana dan Prasarana Pemilihan (Angkutan Reguler/Non Reguler)"}, {"kode": "PP.09.5", "keterangan": "Penyimpanan Sarana Pemilihan"}, {"kode": "PL.01", "keterangan": "Pelaksanaan Pemilu"}, {"kode": "PL.01.1", "keterangan": "Pendaftaran, Verifikasi dan Penetapan Peserta Pemilu"}, {"kode": "PL.01.2", "keterangan": "Pemutakhiran Data Pemilih dan Penyusunan Daftar Pemilih"}, {"kode": "PL.01.3", "keterangan": "Penetapan Jumlah Kursi dan Penetapan Daerah Pemilihan"}, {"kode": "PL.01.4", "keterangan": "Pencalonan"}, {"kode": "PL.01.5", "keterangan": "Penetapan Calon Anggota DPR, DPD, DPRD dan Pasangan Calon Presiden dan Wakil Presiden serta Penetapan Nomor Urut"}, {"kode": "PL.01.6", "keterangan": "Kampanye"}, {"kode": "PL.01.7", "keterangan": "Dana Kampanye"}, {"kode": "PL.01.8", "keterangan": "Pemungutan, Penghitungan, dan Rekapitulasi Hasil Penghitungan Perolehan Suara"}, {"kode": "PL.01.9", "keterangan": "Penetapan Calon Terpilih"}, {"kode": "PL.01.10", "keterangan": "Sumpah/Janji Anggota DPR, DPD, DPRD, Presiden dan Wakil Presiden"}, {"kode": "PL.02", "keterangan": "Pelaksanaan Pemilihan"}, {"kode": "PL.02.1", "keterangan": "Pemutakhiran dan Penyusunan Daftar Pemilih"}, {"kode": "PL.02.2", "keterangan": "Pencalonan"}, {"kode": "PL.02.3", "keterangan": "Penetapan Pasangan Calon Gubernur dan Wakil Gubernur, Bupati dan Wakil Bupati, serta Walikota dan Wakil Walikota dan Penetapan Nomor Urut"}, {"kode": "PL.02.4", "keterangan": "Kampanye"}, {"kode": "PL.02.5", "keterangan": "Dana Kampanye"}, {"kode": "PL.02.6", "keterangan": "Pemungutan, Penghitungan Suara, dan Rekapitulasi Hasil Penghitungan Perolehan Suara"}, {"kode": "PL.02.7", "keterangan": "Penetapan Calon Terpilih"}, {"kode": "PY.01", "keterangan": "Penyelesaian Pemilu"}, {"kode": "PY.01.1", "keterangan": "Sengketa Pemilu"}, {"kode": "PY.01.2", "keterangan": "Penyusunan Laporan Keuangan Penyelenggaraan Pemilu"}, {"kode": "PY.01.3", "keterangan": "Pengelolaan Arsip Penyelenggaraan Pemilu"}, {"kode": "PY.01.4", "keterangan": "Penyusunan Dokumentasi Penyelenggaraan Pemilu"}, {"kode": "PY.01.5", "keterangan": "Evaluasi dan Pelaporan Penyelenggaraan Pemilu"}, {"kode": "PY.02", "keterangan": "Penyelesaian Pemilihan"}, {"kode": "PY.02.1", "keterangan": "Sengketa Pemilihan"}, {"kode": "PY.02.2", "keterangan": "Evaluasi dan Pelaporan Penyelenggaraan Pemilihan"}, {"kode": "PAW.01", "keterangan": "Penggantian Antar Waktu dan Pengisian Anggota DPR, DPD, dan DPRD"}, {"kode": "PAW.01.1", "keterangan": "Penggantian Antar Waktu"}, {"kode": "PAW.01.2", "keterangan": "Pengisian Keanggotaan"}, {"kode": "PR.01", "keterangan": "Pokok-Pokok Kebijakan"}, {"kode": "PR.01.1", "keterangan": "Rencana Pembangunan Jangka Panjang (RPJP)"}, {"kode": "PR.01.2", "keterangan": "Rencana Pembangunan Jangka Menengah (RPJM)"}, {"kode": "PR.01.3", "keterangan": "Rencana Strategis (Renstra)"}, {"kode": "PR.02", "keterangan": "Rencana Kerja Tahunan"}, {"kode": "PR.02.1", "keterangan": "Naskah yang berhubungan dengan usulan unit kerja termasuk Kerangka Acuan Kerja (KAK)/Rencana Anggaran Biaya (RAB) dan Satuan Kerja beserta Data Pendukung"}, {"kode": "PR.02.2", "keterangan": "Usulan Kegiatan Lembaga"}, {"kode": "PR.02.3", "keterangan": "Rencana Kerja Tahunan (naskah yang berkaitan dengan penyusunan Rencana Kerja, sejak penyusunan Pagu indikatif sampai penyusunan Rencana Kerja)"}, {"kode": "PR.02.4", "keterangan": "Rencana kerja berdasarkan Pagu Indikatif"}, {"kode": "PR.03", "keterangan": "Penetapan/Kontrak Kinerja"}, {"kode": "PR.03", "keterangan": "Penetapan Kinerja (TAPKIN) dan Laporan Kinerja Instansi Pemerintah (LAKIP)"}, {"kode": "PR.03.1", "keterangan": "Lembaga/KPU"}, {"kode": "PR.03.2", "keterangan": "Pimpinan Tinggi Utama dan Madya"}, {"kode": "PR.03.3", "keterangan": "Pimpinan Tinggi Pratama"}, {"kode": "PR.04", "keterangan": "Laporan"}, {"kode": "PR.04.1", "keterangan": "Laporan berkala mencakup: a) Laporan Triwulan; b) Laporan Semester; dan c) Laporan Tahunan"}, {"kode": "PR.04.2", "keterangan": "Laporan Insidental"}, {"kode": "PR.05", "keterangan": "Dokumen Rapat Dengar Pendapat"}, {"kode": "PR.06", "keterangan": "Evaluasi Program"}, {"kode": "PR.06", "keterangan": "Meliputi Evaluasi Program Unit Kerja dan Evaluasi Program Lembaga"}, {"kode": "HK.01", "keterangan": "Program Legislasi"}, {"kode": "HK.02", "keterangan": "Peraturan KPU"}, {"kode": "HK.02", "keterangan": "Naskah Dinas yang berkenaan dengan penyusunan rancangan Peraturan KPU, meliputi pelaksanaan diskusi terarah (FGD), uji publik, permohonan konsultasi Peraturan KPU kepada DPR, proses lonsinyering, harmonisasi, permohonan penetapan, dan pengundangan Peraturan KPU."}, {"kode": "HK.03", "keterangan": "Keputusan"}, {"kode": "HK.03", "keterangan": "Meliputi Naskah Dinas yang berkaitan dengan Keputusan KPU, Keputusan KPU Provinsi, Keputusan KPU Kabupaten/Kota, dan Keputusan Sekretaris Jenderal KPU, Keputusan Sekretaris KPU Provinsi, dan Keputusan Sekretaris KPU Kabupaten/Kota, yang terkait dengan kegiatan Non Tahapan Pemilu dan Pemilihan, atau yang diatur lain dalam Kode Klasifikasi Arsip ini."}, {"kode": "HK.03.1", "keterangan": "Keputusan KPU, Keputusan KPU Provinsi, dan Keputusan KPU Kabupaten/Kota"}, {"kode": "HK.03.2", "keterangan": "Keputusan Sekretaris Jenderal KPU, Keputusan Sekretaris KPU Provinsi, dan Keputusan Sekretaris KPU Kabupaten/Kota"}, {"kode": "HK.04", "keterangan": "Instruksi/Surat Edaran"}, {"kode": "HK.04.1", "keterangan": "Instruksi/Surat Edaran KPU, KPU Provinsi, dan KPU Kabupaten/Kota"}, {"kode": "HK.04.2", "keterangan": "Surat Edaran Sekretaris Jenderal KPU, Sekretaris KPU Provinsi, dan KPU Kabupaten/Kota"}, {"kode": "HK.05", "keterangan": "Nota Kesepahaman/Memorandum of Understanding (MoU) berikut pelaksanaannya termasuk rancangan awal sampai dengan rancangan akhir dan telah hukum Nota Kesepahaman/Memorandum of Understanding (MoU) dan Perjanjian Kerja Sama"}, {"kode": "HK.05.1", "keterangan": "Dalam Negeri"}, {"kode": "HK.05.2", "keterangan": "Luar Negeri"}, {"kode": "HK.06", "keterangan": "Sosialisasi/Penyuluhan Pembinaan Hukum"}, {"kode": "HK.06", "keterangan": "Berkas yang berhubungan dengan kegiatan sosialisasi dan penyuluhan hukum."}, {"kode": "HK.07", "keterangan": "Bantuan/Konsultasi Hukum/Advokasi"}, {"kode": "HK.07", "keterangan": "Berkas tentang pemberian bantuan/konsultasi dan kasus pelanggaran administrasi/pelanggaran kode etik/sengketa hukum, dan kajian/telaah hukum"}, {"kode": "HK.07.1", "keterangan": "Pengadilan Negeri/Pengadilan Tinggi/Mahkamah Agung (Pidana)"}, {"kode": "HK.07.2", "keterangan": "Pengadilan Negeri/Pengadilan Tinggi/Mahkamah Agung (Perdata)"}, {"kode": "HK.07.3", "keterangan": "Pengadilan Tata Usaha Negara/Pengadilan Tinggi Tata Usaha Negara/Mahkamah Agung (Tata Usaha Negara)"}, {"kode": "HK.07.4", "keterangan": "Dewan Kehormatan Penyelenggara Pemilu (Kode Etik)"}, {"kode": "HK.07.5", "keterangan": "Mahkamah Konstitusi (hasil Pemilu/Pemilihan)"}, {"kode": "HK.07.6", "keterangan": "Badan Pengawas Pemilu (Pelanggaran Administrasi/Sengketa Pemilu/Pemilihan)"}, {"kode": "HK.07.7", "keterangan": "Pendampingan Kepolisian, Kejaksaan, Komisi Pemberantasan Korupsi"}, {"kode": "ORT.01", "keterangan": "Struktur Organisasi di Lingkungan Lembaga Negara dan Badan Pemerintah/Instansi"}, {"kode": "ORT.01.1", "keterangan": "Pembentukan SOTK Tipologi KPU Provinsi"}, {"kode": "ORT.01.2", "keterangan": "Pengubahan SOTK Tipologi KPU Provinsi"}, {"kode": "ORT.02", "keterangan": "Uraian Jabatan dan Tata Kerja"}, {"kode": "ORT.03", "keterangan": "Standar Kompetensi Jabatan Manajerial dan Fungsional"}, {"kode": "ORT.04", "keterangan": "Evaluasi Kelembagaan"}, {"kode": "ORT.05", "keterangan": "Peta Proses Bisnis"}, {"kode": "ORT.06", "keterangan": "Standar Operasional Prosedur (SOP) yang bersifat nasional/regional/internasional termasuk rancangan awal sampai dengan rancangan akhir"}, {"kode": "ORT.07", "keterangan": "Reformasi Birokrasi"}, {"kode": "ORT.08", "keterangan": "Naskah yang berkaitan dengan kegiatan pembentukan, pelaksanaan, dan evaluasi pelayanan publik di lingkungan negara dan badan pemerintah/instansi"}, {"kode": "ORT.08.1", "keterangan": "Pedoman Standar Pelayanan"}, {"kode": "ORT.08.2", "keterangan": "Hasil Evaluasi Pelayanan Publik"}, {"kode": "ORT.09", "keterangan": "Sertifikat Manajemen Mutu Organisasi (ISO)"}, {"kode": "ORT.10", "keterangan": "Analisis Jabatan dan Beban Kerja KPU, KPU Provinsi, dan KPU Kabupaten/Kota"}, {"kode": "ORT.10.1", "keterangan": "Analisis Jabatan (Anjab)"}, {"kode": "ORT.10.2", "keterangan": "Analisis Beban Kerja (ABK)"}, {"kode": "ORT.10.3", "keterangan": "Peta Jabatan"}, {"kode": "TU.01", "keterangan": "Administrasi Persuratan"}, {"kode": "TU.01.1", "keterangan": "Buku Agenda"}, {"kode": "TU.01.2", "keterangan": "Lembar Pengantar/Buku Ekspedisi"}, {"kode": "TU.02", "keterangan": "Penyimpanan dan Pemeliharaan Arsip"}, {"kode": "TU.02", "keterangan": "Naskah yang berkaitan dengan daftar Arsip, pemeliharaan Arsip, dan ruang penyimpanan."}, {"kode": "TU.03", "keterangan": "Persetujuan Jadwal Retensi Arsip (JRA)"}, {"kode": "TU.03", "keterangan": "Naskah yang berkaitan dengan Penyusunan rancangan awal sampai dengan rancangan akhir."}, {"kode": "TU.04", "keterangan": "Layanan Arsip"}, {"kode": "TU.04", "keterangan": "Naskah yang berkaitan dengan peminjaman dan penggunaan Arsip."}, {"kode": "TU.05", "keterangan": "Penyusutan Arsip"}, {"kode": "TU.05.1", "keterangan": "Pemindahan Arsip Inaktif"}, {"kode": "TU.05.2", "keterangan": "Pemusnahan Arsip yang tidak bernilai guna"}, {"kode": "TU.05.3", "keterangan": "Penyerahan Arsip Statis"}, {"kode": "TU.06", "keterangan": "Pembinaan Kearsipan"}, {"kode": "TU.06.1", "keterangan": "Apresiasi/Sosialisasi/Penyuluhan Kearsipan"}, {"kode": "TU.06.2", "keterangan": "Bimbingan Teknis"}, {"kode": "TU.06.3", "keterangan": "Supervisi dan Monitoring"}, {"kode": "RT.01", "keterangan": "Inventarisasi Aset"}, {"kode": "RT.01.1", "keterangan": "Administrasi Pengadaan Aset dan Persediaan. Meliputi naskah pengadaan secara lelang dan pengadaan secara langsung."}, {"kode": "RT.01.2", "keterangan": "Administrasi Pengelolaan Aset dan Persediaan. Meliputi naskah: a) pengelolaan aset melalui aplikasi Sistem Informasi Manajemen Akuntansi Barang Milik Negara; b) pengelolaan aset tanah melalui aplikasi Sistem Informasi Manajemen Tanah Pemerintah, dan pengelolaan barang-barang habis pakai."}, {"kode": "RT.01.3", "keterangan": "Administrasi Penghapusan Aset dan Persediaan. Meliputi naskah: a) penghapusan melalui prosedur lelang; b) penghapusan melalui prosedur pemusnahan; c) penghapusan melalui prosedur hibah; dan"}, {"kode": "RT.02", "keterangan": "Perjalanan Dinas"}, {"kode": "RT.02.1", "keterangan": "Perjalanan Dinas Dalam Negeri"}, {"kode": "RT.02.2", "keterangan": "Perjalanan Dinas Luar Negeri"}, {"kode": "RT.03", "keterangan": "Pengurusan Kendaraan Dinas"}, {"kode": "RT.03.1", "keterangan": "Pengurusan surat-surat kendaraan dinas"}, {"kode": "RT.03.2", "keterangan": "Pemeliharaan dan Perbaikan"}, {"kode": "RT.03.3", "keterangan": "Peminjaman Kendaraan Dinas"}, {"kode": "RT.03.4", "keterangan": "Pengurusan kehilangan dan masalah kendaraan"}, {"kode": "RT.04", "keterangan": "Pemeliharaan Gedung dan Taman. Meliputi Arsip administrasi pemeliharaan gedung dan taman."}, {"kode": "RT.05", "keterangan": "Telekomunikasi. Administrasi penggunaan/langganan peralatan telekomunikasi meliputi telepon, radio, telex, televisi kabel, dan internet"}, {"kode": "RT.06", "keterangan": "Pengelolaan Jaringan Listrik, Air, Telepon dan Peralatan Kantor Lainnya"}, {"kode": "RT.06.1", "keterangan": "Perbaikan/Pemeliharaan"}, {"kode": "RT.06.2", "keterangan": "Pemasangan"}, {"kode": "RT.06.3", "keterangan": "Peminjaman peralatan kantor"}, {"kode": "RT.07", "keterangan": "Administrasi Penggunaan Fasilitas Kantor meliputi naskah-naskah permintaan dan penggunaan ruang, gedung, kendaraan, rumah dinas, dan fasilitas kantor lainnya"}, {"kode": "RT.08", "keterangan": "Administrasi Penyediaan Konsumsi dan Akomodasi di Lingkungan Kantor KPU"}, {"kode": "RT.09", "keterangan": "Ketertiban dan Keamanan"}, {"kode": "RT.09.1", "keterangan": "Pengamanan, penjagaan, pengawalan terhadap pejabat, kantor, dan rumah dinas meliputi naskah: a) daftar nama satuan pengamanan; b) daftar jaga/daftar piket; c) catatan gangguan pelanggaran/catatan kejadian; d) surat izin keluar masuk tamu; dan e) buku mutasi piket."}, {"kode": "RT.09.2", "keterangan": "Laporan ketertiban dan keamanan meliputi naskah-naskah: a) kehilangan; b) kerusakan; c) kecelakaan; dan d) gangguan."}, {"kode": "RT.10", "keterangan": "Administrasi Pengelolaan Parkir"}, {"kode": "RT.11", "keterangan": "Administrasi Pakaian Dinas Pegawai, Satuan Pengamanan (Satpam), Petugas Kebersihan dan Pegawai Lainnya"}, {"kode": "PK.01", "keterangan": "Persidangan. Meliputi Naskah Dinas berupa Undangan Rapat Pleno, Risalah Rapat, Berita Acara Rapat Pleno, Transkrip Rekaman Rapat, dan Rekaman Hasil Rapat (Audio)."}, {"kode": "PK.02", "keterangan": "Keprotokolan"}, {"kode": "PK.02.1", "keterangan": "Upacara/Acara Kedinasan. Naskah Dinas yang berkaitan dengan kegiatan Protokoler termasuk upacara bendera, upacara hari besar, upacara pelantikan dan upacara serah terima jabatan."}, {"kode": "PK.02.2", "keterangan": "Kunjungan. Naskah yang berkaitan dengan kegiatan kunjungan dinas dalam dan luar negeri dan kunjungan dari masyarakat."}, {"kode": "HM.01", "keterangan": "Dokumentasi/Liputan Kegiatan Dinas Pimpinan, Acara Kedinasan dan Peristiwa lain dalam berbagai media. Kegiatan yang berhubungan dengan kehumasan dalam berbagai media (kertas, foto, video, rekaman suara, dan multimedia)."}, {"kode": "HM.02", "keterangan": "Pengumpulan, Pengolahan, dan Penyajian Informasi Kelembagaan meliputi: a) kliping koran; b) bahan dokumentasi mencakup brosur, leaflet, dan poster; c) plakat."}, {"kode": "HM.03", "keterangan": "Hubungan KPU dengan Badan Pemerintahan/Instansi"}, {"kode": "HM.03.1", "keterangan": "Hubungan dengan lembaga pemerintah"}, {"kode": "HM.03.2", "keterangan": "Hubungan dengan organisasi sosial dan lembaga swadaya masyarakat (LSM)"}, {"kode": "HM.03.3", "keterangan": "Hubungan dengan Perusahaan"}, {"kode": "HM.03.4", "keterangan": "Hubungan dengan lembaga pendidikan meliputi sekolah dan perguruan tinggi mencakup masalah: a) magang; b) Pendidikan Sistem Ganda (PSG); c) Praktek Kerja Lapangan (PKL)."}, {"kode": "HM.03.5", "keterangan": "Forum kehumasan: a) badan koordinasi hubungan masyarakat; b) perhimpunan hubungan masyarakat; atau c) forum lain dalam kaitannya dengan kehumasan."}, {"kode": "HM.03.6", "keterangan": "Hubungan dengan media massa yang meliputi masalah: a) siaran pers, konferensi pers, atau press release; b) kunjungan wartawan/peliputan; c) wawancara."}, {"kode": "HM.04", "keterangan": "Master Publikasi Melalui Media Cetak dan Elektronik"}, {"kode": "HM.05", "keterangan": "Duplikasi Publikasi Melalui Media Cetak dan Elektronik"}, {"kode": "HM.06", "keterangan": "Pameran/Sayembara/Lomba, Festival, Pembuatan Spanduk, dan Iklan"}, {"kode": "HM.07", "keterangan": "Penghargaan/Tanda Kenang-Kenangan dari Administrasi Pemberian Penghargaan/Tanda Kenang-Kenangan kepada Masyarakat yang Memiliki Jasa Prestasi Besar"}, {"kode": "HM.08", "keterangan": "Ucapan Terima Kasih, Ucapan Selamat, Bela Sungkawa, dan Permohonan Maaf"}, {"kode": "(lanjutan HM.08)", "keterangan": "d) pengumuman; dan e) pemberitaan."}, {"kode": "PUS.01", "keterangan": "Penyimpanan Deposit Bahan Pustaka"}, {"kode": "PUS.01.1", "keterangan": "Bukti penerimaan koleksi bahan pustaka deposit"}, {"kode": "PUS.01.2", "keterangan": "Administrasi pengolahan deposit bahan pustaka"}, {"kode": "PUS.02", "keterangan": "Pengadaan dan Pengelolaan Bahan Pustaka"}, {"kode": "PUS.02.1", "keterangan": "Buku induk koleksi"}, {"kode": "PUS.02.2", "keterangan": "Daftar buku terseleksi"}, {"kode": "PUS.02.3", "keterangan": "Daftar buku dalam pemesanan"}, {"kode": "PUS.02.4", "keterangan": "Daftar buku dalam permintaan"}, {"kode": "PUS.02.5", "keterangan": "Daftar penerimaan bahan pustaka hasil pembelian, hadiah, deposit, hibah"}, {"kode": "PUS.02.6", "keterangan": "Daftar pengiriman bahan pustaka surplus"}, {"kode": "PUS.02.7", "keterangan": "Lembar kerja pengolahan Buram dan Pengkatalogan (BP)"}, {"kode": "PUS.02.8", "keterangan": "Shelf List/Jajaran Kartu Utama (Master List)"}, {"kode": "PUS.02.9", "keterangan": "Daftar tambahan buku (Assesion List)"}, {"kode": "PUS.03", "keterangan": "Pembentukan Keanggotaan Perpustakaan"}, {"kode": "PLB.01", "keterangan": "Penelitian dan Pengembangan"}, {"kode": "PLB.01.1", "keterangan": "Jurnal Kepemiluan"}, {"kode": "PLB.01.2", "keterangan": "Buku Bunga Rampai Kepemiluan"}, {"kode": "PLB.01.3", "keterangan": "Riset Nasional Kepemiluan"}, {"kode": "PLB.01.4", "keterangan": "Hasil Kajian/Analisis Kepemiluan Pusat dan Daerah"}, {"kode": "PLB.01.5", "keterangan": "Hasil Seminar Nasional dan Internasional"}, {"kode": "PLB.01.6", "keterangan": "Izin Penelitian Kepemiluan"}, {"kode": "PLB.02", "keterangan": "Pendidikan dan Pelatihan (diklat)"}, {"kode": "PLB.02.1", "keterangan": "Perencanaan Diklat: Naskah berkaitan dengan kegiatan analisis kebutuhan diklat dan rencana penyelenggaraan diklat tahunan"}, {"kode": "PLB.02.2", "keterangan": "Kelengkapan Diklat: naskah yang berkaitan dengan pedoman kediklatan, kurikulum diklat, modul diklat, panduan fasilitator, saran/rekomendasi penyelenggaraan diklat, dan notulen sosialisasi rapat kebijakan diklat"}, {"kode": "PLB.02.3", "keterangan": "Penyelenggaraan Diklat, yang meliputi: a) surat pemanggilan peserta; b) surat keputusan tim penyelenggara diklat; c) surat keputusan tim pengajar diklat; d) panduan diklat; e) laporan panitia penyelenggara diklat; f) sambutan pembukaan penyelenggaraan diklat; g) daftar peserta diklat; h) bahan ajar diklat; i) daftar hadir peserta diklat; j) daftar hadir widyaiswara; k) formulir evaluasi diklat; l) formulir evaluasi widyaiswara; m) hasil formulasi evaluasi peserta diklat; n) Sertifikat/Surat Tanda Tamat Pendidikan dan Pelatihan (STTPP); o) sambutan penutup diklat; p) laporan penyelenggaraan diklat; q) evaluasi penyelenggaraan diklat; dan r) evaluasi alumni pasca diklat."}, {"kode": "PLB.02.4", "keterangan": "Registrasi Sertifikat/STTPL Peserta Diklat: a) surat permohonan kode registrasi; b) buku registrasi; dan c) surat penyampaian kode registrasi."}, {"kode": "PLB.02.5", "keterangan": "Akreditasi Lembaga Diklat: a) surat permohonan akreditasi; b) berita acara rapat verifikasi; c) berita acara rapat tim penilai; d) surat keputusan penetapan akreditasi; e) sertifikat akreditasi; dan f) laporan akreditasi lembaga diklat."}, {"kode": "PLB.02.6", "keterangan": "Sertifikasi Sumber Daya Manusia Kediklatan: a) surat permohonan sertifikasi; b) laporan hasil verifikasi lapangan; c) berita acara rapat verifikasi; d) berita acara rapat tim penilai; e) surat keputusan penetapan sertifikasi; f) sertifikat sertifikasi; dan g) laporan sertifikasi individual."}, {"kode": "PLB.02.7", "keterangan": "Sistem Informasi Diklat: a) data lembaga diklat; b) data prasarana diklat; c) data sarana diklat; d) data pengelola diklat; e) data penyelenggara diklat; f) data widyaiswara; dan g) data program diklat."}, {"kode": "TIK.01", "keterangan": "Rencana Strategis/Master Plan Pembangunan Sistem Informasi Manajemen (SIM)"}, {"kode": "TIK.02", "keterangan": "Dokumen arsitektur meliputi naskah-naskah: a) sistem informasi; b) sistem aplikasi; dan c) infrastruktur."}, {"kode": "TIK.03", "keterangan": "Dokumentasi implementasi meliputi naskah-naskah: a) sistem informasi; b) sistem aplikasi; dan c) infrastruktur."}, {"kode": "TIK.04", "keterangan": "Laporan Hasil Perekaman dan Pemutakhiran Data"}, {"kode": "TIK.05", "keterangan": "Migrasi sistem aplikasi, data, dan dokumen hosting meliputi naskah-naskah: a) perencanaan migrasi; b) pelaksanaan migrasi; c) berita acara kegiatan migrasi; d) daftar sistem aplikasi dan data yang dimigrasi; dan e) laporan hasil migrasi."}, {"kode": "TIK.06", "keterangan": "Dokumen Hosting: Naskah yang berkaitan dengan formulir permintaan hosting, laporan hasil uji kelayakan, dan laporan hasil pelaksanaan hosting."}, {"kode": "TIK.07", "keterangan": "Layanan back up data digital"}, {"kode": "PW.01", "keterangan": "Rencana Pengawasan"}, {"kode": "PW.01.1", "keterangan": "Rencana Strategis Pengawasan"}, {"kode": "PW.01.2", "keterangan": "Rencana Kerja Tahunan"}, {"kode": "PW.01.3", "keterangan": "Rencana Kinerja Tahunan"}, {"kode": "PW.02", "keterangan": "Pelaksanaan Pengawasan"}, {"kode": "PW.02.1", "keterangan": "Laporan hasil pemeriksaan non keuangan"}, {"kode": "PW.02.2", "keterangan": "Laporan Perkembangan Penanganan Surat Pengaduan Masyarakat tentang Keuangan"}, {"kode": "PW.02.3", "keterangan": "Laporan Pemutakhiran Data Tindak Lanjut Temuan yang Bermasalah"}, {"kode": "PW.02.4", "keterangan": "Laporan Kegiatan Pendampingan Penyusunan Laporan Keuangan"}, {"kode": "PW.02.5", "keterangan": "Good Corporate Governance (Dokumen Pakta Integritas)"}, {"kode": "PW.02.6", "keterangan": "Kertas Kerja Audit"}, {"kode": "PW.02.7", "keterangan": "Kertas Kerja Evaluasi"}, {"kode": "PW.02.8", "keterangan": "Kertas Kerja Verifikasi"}, {"kode": "PW.02.9", "keterangan": "Laporan Hasil Evaluasi"}, {"kode": "PW.02.10", "keterangan": "Laporan Verifikasi"}, {"kode": "PW.02.11", "keterangan": "Laporan Hasil Pemeriksaan atas Laporan Keuangan oleh Badan Pemeriksa Keuangan Republik Indonesia (BPK RI)"}, {"kode": "PW.02.12", "keterangan": "Hasil Pengawasan dan Pelaksanaan Internal oleh Inspektorat"}, {"kode": "PW.02.13", "keterangan": "Laporan Aparat Pemeriksa Fungsional: 1) Laporan Hasil Pengawasan (LHP) 2) Memorandum Hasil Pengawasan (MHP) 3) Tindak lanjut/Tanggapan LHP"}, {"kode": "PW.03", "keterangan": "Evaluasi Laporan Akuntabilitas Kinerja Instansi Pemerintah"}, {"kode": "PW.04", "keterangan": "Piagam Internal Audit Charter"}, {"kode": "PB.01", "keterangan": "Layanan Pengadaan Barang/Jasa"}, {"kode": "PB.01.1", "keterangan": "Telaah/Kajian Pengadaan Barang dan Jasa"}, {"kode": "PB.01.2", "keterangan": "Penyusunan Kebijakan/Regulasi/Edaran Pengadaan Barang dan Jasa"}, {"kode": "PB.01.3", "keterangan": "Rencana Umum Pengadaan"}, {"kode": "PB.01.4", "keterangan": "Pembuatan Dokumen Surat Tugas Penunjukan Pokja Pemilihan"}, {"kode": "PB.01.5", "keterangan": "Analisis/Survey Pasar Barang/Jasa. Naskah yang berkaitan dengan survey, penyusunan kuisioner, pengumpulan, dan pengolahan data, dan laporan survey"}, {"kode": "PB.01.6", "keterangan": "Penyusunan Dokumen Pengadaan Barang dan Jasa. Naskah yang berkaitan dengan dokumen persiapan pengadaan barang/jasa antara lain spesifikasi teknis/KAK, Harga Perkiraan Sendiri (HPS), rancangan kontrak, penetapan uang muka dan/atau jaminan, dan dokumen pemilihan penyedia"}, {"kode": "PB.01.7", "keterangan": "Dokumen Kontrak Pengadaan Barang dan Jasa"}, {"kode": "PB.01.8", "keterangan": "Laporan Monitoring dan Evaluasi Pengadaan Barang dan Jasa"}, {"kode": "PB.02", "keterangan": "Laporan Pengadaan Barang dan Jasa"}, {"kode": "PB.03", "keterangan": "Bimbingan dan Pendampingan Pengadaan Barang dan Jasa"}, {"kode": "PB.03.1", "keterangan": "Pendampingan Pengadaan Barang dan Jasa"}, {"kode": "PB.03.2", "keterangan": "Petunjuk Pelaksanaan Bimbingan Pengadaan Barang dan Jasa"}, {"kode": "PB.03.3", "keterangan": "Pendampingan/Konsultasi Hukum Pengadaan Barang dan Jasa"}, {"kode": "PB.03.4", "keterangan": "Sosialisasi/Bimbingan Teknis Pengadaan Barang dan Jasa"}, {"kode": "LPSE.01", "keterangan": "Pengelolaan Layanan Pengadaan Secara Elektronik (LPSE)"}, {"kode": "LPSE.01.1", "keterangan": "Permintaan Update Aplikasi SPSE"}, {"kode": "LPSE.01.2", "keterangan": "Pemeliharaan Aplikasi SPSE"}, {"kode": "LPSE.02", "keterangan": "Registrasi dan Verifikasi Akun pengguna LPSE dan Sistem Informasi Rencana Umum Pengadaan (SIRUP)"}, {"kode": "LPSE.02.1", "keterangan": "Verifikasi Penyedia"}, {"kode": "LPSE.02.2", "keterangan": "Permohonan Akun Pengguna LPSE dan SIRUP"}, {"kode": "LPSE.03", "keterangan": "Layanan Helpdesk"}, {"kode": "LPSE.03.1", "keterangan": "Pelayanan Layanan Pengadaan Secara Elektronik (LPSE)"}, {"kode": "LPSE.03.2", "keterangan": "Penyusunan Laporan Sosialisasi Aplikasi dan Pedoman Rencana Umum Pengadaan"}, {"kode": "LPSE.03.3", "keterangan": "Penyusunan laporan Monitoring dan Evaluasi Layanan Pengadaan Secara Elektronik"}, {"kode": "LPSE.03.4", "keterangan": "Survey Layanan Pengadaan Secara Elektronik"}, {"kode": "SDM.01", "keterangan": "Formasi Pegawai meliputi naskah: a) usulan dari unit kerja; b) usulan permintaan formasi kepada Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi dan Kepala Badan Kepegawaian Nasional (BKN); c) persetujuan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi; d) penetapan formasi Aparatur Sipil Negara (ASN); dan e) penetapan formasi khusus"}, {"kode": "SDM.02", "keterangan": "Pengadaan Pegawai"}, {"kode": "SDM.02.1", "keterangan": "Proses Penerimaan Pegawai meliputi naskah: a) pengumuman; b) seleksi administrasi; c) pemanggilan peserta test; d) pelaksanaan ujian tertulis; e) keputusan hasil ujian; dan f) wawancara"}, {"kode": "SDM.02.2", "keterangan": "Penetapan Pengumuman Kelulusan"}, {"kode": "SDM.02.3", "keterangan": "Berkas Lamaran yang Tidak Diterima"}, {"kode": "SDM.02.4", "keterangan": "Pengadaan Pegawai non PNS/ASN: a) pengumuman; b) seleksi administrasi; c) pemanggilan peserta test; d) pelaksanaan ujian tertulis; e) keputusan hasil ujian; dan f) wawancara"}, {"kode": "SDM.02.5", "keterangan": "Penetapan Pengumuman Kelulusan"}, {"kode": "SDM.02.6", "keterangan": "Seleksi Anggota KPU meliputi naskah: a) panitia seleksi; b) hasil seleksi; c) penetapan; dan d) Penggantian Antar Waktu (PAW) Anggota"}, {"kode": "SDM.02.7", "keterangan": "Seleksi Anggota KPU Provinsi dan KPU Kabupaten/Kota meliputi naskah: a) panitia seleksi; b) hasil seleksi; dan c) keputusan penetapan"}, {"kode": "SDM.02.8", "keterangan": "Pengunduran diri Anggota KPU, KPU Provinsi, dan KPU Kabupaten/Kota dan Tindak Lanjut Putusan Dewan Kehormatan Penyelenggara Pemilu"}, {"kode": "SDM.02.9", "keterangan": "Pemberian Sanksi atas Pengawasan Internal"}, {"kode": "SDM.03", "keterangan": "Pembinaan Karir Pegawai"}, {"kode": "SDM.03.1", "keterangan": "Pendidikan dan Pelatihan/Kursus/Tugas Belajar/Ujian Dinas/Izin Belajar Pegawai mencakup naskah: a) Surat Perintah/Surat Tugas (ST)/SK/Surat; dan b) Laporan Kegiatan Pengembangan Diri"}, {"kode": "SDM.03.2", "keterangan": "Ujian Kompetensi: a) Assessment pegawai; dan b) Pemetaan/talent mapping pegawai"}, {"kode": "SDM.03.3", "keterangan": "Penghargaan dan Tanda Jasa"}, {"kode": "SDM.03.4", "keterangan": "Pembinaan Mental Kepegawaian"}, {"kode": "SDM.04", "keterangan": "Kode Etik, Disiplin, Pemberhentian, dan Pensiun ASN"}, {"kode": "SDM.04.1", "keterangan": "Disiplin Pegawai: a) daftar hadir; dan b) rekapitulasi daftar hadir"}, {"kode": "SDM.04.2", "keterangan": "Berkas Hukuman Disiplin: a) ringan; b) sedang; dan c) berat"}, {"kode": "SDM.04.3", "keterangan": "Pemberhentian Pegawai Tanpa Hak Pensiun"}, {"kode": "SDM.04.4", "keterangan": "Pengaduan/Permasalahan Kepegawaian: a) penyelesaian pengelolaan keberatan pegawai; dan b) laporan permasalahan pegawai"}, {"kode": "SDM.04.5", "keterangan": "Perselisihan/Sengketa Kepegawaian"}, {"kode": "SDM.04.6", "keterangan": "Usul Pemberhentian dan Penetapan Pensiun Pegawai/Janda/Dudanya dan PNS yang Tewas"}, {"kode": "SDM.05", "keterangan": "Mutasi Pegawai"}, {"kode": "SDM.05.1", "keterangan": "Alih Status, Pindah Instansi, Pindah Wilayah Kerja, Dipekerjakan, dan Mutasi Antar Unit"}, {"kode": "SDM.05.2", "keterangan": "Badan Pertimbangan Jabatan dan Kepangkatan (Baperjakat)"}, {"kode": "SDM.06", "keterangan": "Administrasi Pegawai"}, {"kode": "SDM.06.1", "keterangan": "Surat Perintah Dinas/Surat Tugas"}, {"kode": "SDM.06.2", "keterangan": "Cuti Besar"}, {"kode": "SDM.06.3", "keterangan": "Cuti Sakit, Cuti Bersalin, dan Cuti Tahunan"}, {"kode": "SDM.06.4", "keterangan": "Cuti Alasan Penting"}, {"kode": "SDM.06.5", "keterangan": "Cuti Diluar Tanggungan Negara (CLTN)"}, {"kode": "SDM.06.6", "keterangan": "Dokumentasi Identitas Pegawai meliputi: a) Usul Penetapan Kartu Pegawai (Karpeg)/Kartu PNS Elektronik (KPE)/Kartu Istri (Karis)/Kartu Suami (Karsu); dan b) Keterangan Penerimaan Pembayaran Penghasilan Pegawai (KP4)"}, {"kode": "SDM.06.7", "keterangan": "Kesejahteraan Pegawai: a) Layanan Pemeliharaan Kesehatan Pegawai; b) Layanan Asuransi Pegawai; c) Layanan Tabungan Perumahan; d) Layanan Bantuan Sosial; e) Layanan Olahraga dan Rekreasi; f) Layanan Beras/Pakaian Dinas; dan g) Layanan Pengurusan Jenazah"}, {"kode": "SDM.07", "keterangan": "Laporan Harta Kekayaan Aparatur Sipil Negara (LHKASN)"}, {"kode": "SDM.08", "keterangan": "Laporan Harta Kekayaan Penyelenggara Negara (LHKPN) (ketua KPU dan Anggota KPU)"}, {"kode": "SDM.09", "keterangan": "Berkas Perseorangan ASN meliputi naskah: 1) nota usul dan kelengkapan Penetapan Nomor Induk Pegawai (NIP); 2) nota usul kenaikan pangkat/golongan/jabatan; 3) Sasaran Kinerja Pegawai (SKP); 4) daftar usul Penetapan Angka Kredit (PAK); 5) pakta integritas pegawai; 6) Berita Acara dan Serah Terima Jabatan; 7) Surat Keputusan (SK) Usul Pengangkatan dan Pemberhentian dalam Jabatan Manajerial/Fungsional; 8) SK Usul Penetapan Perubahan Data Dasar/Status/Kedudukan Hukum Pegawai; 9) Surat Keputusan Pemberhentian Pegawai Tanpa Hak Pensiun; 10) Nota Usul Pengangkatan Calon Pegawai Negeri Sipil (CPNS) Menjadi PNS; 11) Surat Keputusan (SK) CPNS/PNS Kolektif/ASN; 12) Nota Persetujuan/Pertimbangan Kepala BKN; 13) Keputusan Pengangkatan Calon Aparatur Sipil Negara (CASN); 14) Hasil Pengujian Kesehatan; 15) SK Pengangkatan PNS/ASN; 16) Keputusan Peninjauan Masa Kerja; 17) Keputusan Kenaikan Pangkat; 18) Surat Pernyataan Melaksanakan Tugas/Menduduki Jabatan/Surat Pernyataan Pelantikan; 19) Keputusan Pengangkatan dalam atau Pemberhentian dari Jabatan Manajerial/Fungsional; 20) Keputusan Perpindahan Wilayah Kerja; 21) Keputusan Perpindahan Antar Instansi; 22) Berita Acara Pemeriksaan; 23) Keputusan Hukuman Jabatan/Hukuman Disiplin Aparatur Sipil Negara; 24) Keputusan Perbantuan/Dipekerjakan di Luar Instansi Induk; 25) Keputusan Penarikan Kembali dari Perbantuan/Dipekerjakan; 26) Keputusan Pemberian Uang Tunggu; 27) Keputusan Pembebasan dari Jabatan Organik; 28) Keputusan Pengalihan Pegawai Negeri Sipil; 29) Keputusan Pemberhentian sebagai Pegawai Negeri Sipil; 30) Keputusan Pemberhentian Sementara; 31) Surat Keterangan Pernyataan Pegawai Negeri Sipil Hilang; 32) Surat Keterangan Kembalinya Pegawai Negeri Sipil yang Dinyatakan Hilang; 33) Keputusan Pengangkatan/Pemberhentian sebagai Pejabat Negara; 34) Keputusan Penggantian Nama; 35) Surat Perbaikan Tanggal Tahun Kelahiran; 36) Akta Nikah/Cerai; 37) Akta Kelahiran; 38) Izin Formulir Pendataan Ulang PNS (PUPNS dan ASN); 39) Berita Acara Pengambilan Sumpah/Janji ASN dan Jabatan; 40) Surat Permohonan Menjadi Anggota Partai Politik; 41) Surat Keterangan Mutasi Keluarga; 42) Surat Keterangan Meninggal Dunia; 43) Surat Keterangan Peningkatan Pendidikan; 44) Penetapan Angka Kredit Jabatan Fungsional; 45) Surat Keterangan Hasil Penelitian Khusus; 46) Surat Pemberhentian Kenaikan Gaji Berkala; 47) Surat Tugas/Izin Belajar Dalam/Luar Negeri, Surat Izin Bepergian ke Luar Negeri; 48) Kartu Pendaftaran Ulang (Karda) Pegawai Negeri Sipil; 49) Ijazah/Sertifikat; 50) Keputusan Penempatan/Penarikan Pegawai; 51) Keputusan Pengangkatan pada Jabatan di Luar Instansi Induk; 52) Surat Pertimbangan Status Pegawai Negeri Sipil; 53) Keputusan Pengaktifan Kembali sebagai Pegawai Negeri Sipil; 54) Surat Pernyataan Pengunduran Diri dari Jabatan Organik; 55) Kenaikan Pangkat; 56) Surat Pemberitahuan Kenaikan Grade; 57) Hasil Ujian Dinas; dan 58) Keputusan Pensiun"}, {"kode": "SDM.10", "keterangan": "Berkas Perseorangan Anggota KPU, KPU Provinsi, dan KPU Kabupaten/Kota"}, {"kode": "SDM.10.1", "keterangan": "Ketua dan Anggota KPU"}, {"kode": "SDM.10.2", "keterangan": "Ketua dan Anggota KPU Provinsi"}, {"kode": "SDM.10.3", "keterangan": "Ketua dan Anggota KPU Kabupaten/Kota"}, {"kode": "KU.01", "keterangan": "Rencana Anggaran Pendapatan dan Belanja Negara (RAPBN)"}, {"kode": "KU.01.1", "keterangan": "Penyusunan Rencana Anggaran Pendapatan dan Belanja Negara Meliputi naskah: a) dokumen Rencana Anggaran Kerja Instansi Pemerintah (RAKIP) dan Dokumen Rencana Kerja Anggaran (RKA) KPU; dan, b) dokumen Rancangan Satuan Kerja Instansi Pemerintah (RASKIP)/ Standar Biaya Khusus (SBK)."}, {"kode": "KU.01.2", "keterangan": "Penyampaian Rancangan Anggaran Pendapatan dan Belanja Negara (RAPBN) kepada Dewan Perwakilan Rakyat (DPR) Meliputi naskah: a) Nota keuangan Pemerintahan dan rancangan Undang-undang terkait RAPBN;, b) Nota Keuangan Pemerintah; dan, c) Materi RAPBN dari Lembaga Negara dan Badan Pemerintah (LN/BP)."}, {"kode": "KU.01.3", "keterangan": "Pembahasan RAPBN oleh Komisi DPR;"}, {"kode": "KU.01.4", "keterangan": "Nota Jawaban Pemerintah atas Pertanyaan DPR"}, {"kode": "KU.01.5", "keterangan": "Undang-Undang terkait Anggaran Pendapatan dan Belanja Negara (APBN) dan Rencana Pembangunan Tahunan (RAPETA)"}, {"kode": "KU.02", "keterangan": "Penyusunan Anggaran Pendapatan dan Belanja Negara (APBN)"}, {"kode": "KU.02.1", "keterangan": "Ketetapan Pagu Indikatif/Pagu Sementara"}, {"kode": "KU.02.2", "keterangan": "Ketetapan Pagu Definitif"}, {"kode": "KU.02.3", "keterangan": "Rencana Kerja Anggaran (RKA) Lembaga Negara dan Badan Pemerintahan (LN/BP)"}, {"kode": "KU.02.4", "keterangan": "Daftar Isian Pelaksanaan Anggaran (DIPA), Petunjuk Operasional Kegiatan (POK) dan Revisi nya."}, {"kode": "KU.02.5", "keterangan": "Ketentuan/Peraturan yang menyangkut Pelaksanaan Penta-usahaan dan Pertanggungjawaban Anggaran"}, {"kode": "KU.03", "keterangan": "Pelaksanaan Anggaran"}, {"kode": "KU.03.1", "keterangan": "Keputusan KPU terkait Penetapan: a) Kuasa Pengguna Anggaran/Barang;, b) Keputusan Sekretaris Jenderal terkait Penetapan Pejabat Pembuat Komitmen (PPK), PPSPM, PPB Pusat; dan"}, {"kode": "KU.03.2", "keterangan": "Pendapatan Meliputi naskah: a) Surat Setoran Pajak (SSP);, b) Surat Setoran Bukan Pajak (SSBP);, c) Bukti Penerimaan Negara Bukan Pajak (PNBP);, d) Penerimaan sisa Anggaran lebih dan Saldo Kas atau Surat Setoran Pengembalian Belanja (SSPB); dan, e) Penatausahaan Barang Milik Negara (BMN)."}, {"kode": "KU.03.3", "keterangan": "Belanja Meliputi naskah: a) Surat Penyedia Dana (SPP-UP, SPP-UP/TU, SPP-LS);, b) Dokumen Belanja Pegawai (Daftar Gaji, Honor Kehormatan, Tunjangan, Uang Makan, Uang lembur, dan Perjalanan Dinas);, c) Dokumen Belanja beserta Data pendukungnya: (1) Dokumen uang muka dan data pendukung;, (2) Penagihan/Invoice, kuitansi pembayaran, Faktur Barang/Pajak, Perjanjian, SP BBAP, Surat Pernyataan;, (3) Berita Acara Penyelesaian Pekerjaan/Serah terima;, (4) Surat Permintaan Pembayaran (SPP), SP, Undangan, Daftar Hadir, dan Keputusan; dan, (5) Berita Acara Serah Terima Barang"}, {"kode": "KU.03.4", "keterangan": "Reviu Laporan Keuangan a) Sistem Akuntansi Instansi (SAI);, b) manual implementasi SAI, c) kebijakan akuntansi, d) arsip data komputer dan berita acara rekonsiliasi; dan, e) laporan realisasi semesteran APBN."}, {"kode": "KU.03.5", "keterangan": "Dana Hibah Dalam Negeri a) dokumen usulan anggaran;, b) naskah perjanjian di bank daerah;, c) RKA/RKG;, d) pakta integritas;, e) SP3M;, f) persetujuan nomor register;, g) persetujuan pembukaan rekening;, h) persetujuan revisi anggaran;, i) pengesahan belanja;, (1) SP2HL;, (2) SPHL;, (3) SP4HL;, (4) SP3HL; dan, (5) Bukti setoran pengembalian Hibah."}, {"kode": "KU.03.6", "keterangan": "Pertanggungjawaban Keuangan Negara Dokumen Penyelesaian kerugian Negara a) Tuntutan Perbendaharaan; dan, b) Tuntutan ganti rugi d) Laporan Pertanggungjawaban Anggaran yaitu: (1) Buku Kas Umum (BKU);, (2) Buku Kas Pembantu (BKP); dan, (3) Buku/Kartu Pengawasan Kredit Anggaran., e) Laporan Pertanggungjawaban (LPJ): (1) KPU;, (2) KPU Provinsi; dan, (3) KPU Kabupaten/Kota;, f) Dokumen Akuntansi Keuangan: (1) Berita Acara Pemeriksaan Kas;, (2) Kas/Register Penutupan Kas;, (3) Arsip Data Komputer; dan, (4) Berita Acara Rekonsiliasi Internal, g) Verikasi anggaran (1) nota hasil verifikasi; dan, (2) jawaban hasil verifikasi., h) Laporan keuangan tahunan (1) Laporan Realisasi Anggaran (LRA);, (2) neraca;, (3) catatan atas laporan keuangan;, (4) Laporan Perubahan Ekuitas (LPE); dan, (5) Laporan Operasional (LO)"}];
+
+const CATEGORY_LABELS = {
+  PP: 'Penyelenggaraan Pemilihan',
+  PL: 'Pelaksanaan Pemilu',
+  PY: 'Pendaftaran & Pemutakhiran',
+  PAW: 'Pergantian Antarwaktu',
+  PR: 'Pelaporan',
+  HK: 'Hukum',
+  ORT: 'Organisasi & Tata Laksana',
+  TU: 'Tata Usaha',
+  RT: 'Rumah Tangga',
+  PK: 'Perlengkapan',
+  HM: 'Hubungan Masyarakat',
+  PUS: 'Pusat',
+  PLB: 'Pelatihan & Bimtek',
+  TIK: 'Teknologi Informasi',
+  PW: 'Pengawasan',
+  PB: 'Pengadaan Barang',
+  LPSE: 'LPSE',
+  SDM: 'Sumber Daya Manusia',
+  KU: 'Keuangan'
+};
+
+const input = document.getElementById('searchInput');
+const results = document.getElementById('results');
+const clearBtn = document.getElementById('clearBtn');
+const statsBar = document.getElementById('statsBar');
+const resultCount = document.getElementById('resultCount');
+const filterTabs = document.getElementById('filterTabs');
+
+let activeFilter = 'ALL';
+
+// Build category chips for welcome screen
+const catChips = document.getElementById('categoryChips');
+const categories = [...new Set(DATABASE.map(d => d.kode.split('.')[0]))];
+categories.forEach(cat => {
+  const chip = document.createElement('div');
+  chip.className = 'chip';
+  chip.textContent = cat;
+  chip.title = CATEGORY_LABELS[cat] || cat;
+  chip.onclick = () => { input.value = cat; input.dispatchEvent(new Event('input')); input.focus(); };
+  catChips.appendChild(chip);
+});
+
+function highlight(text, query) {
+  if (!query) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+}
+
+function getLevel(kode) {
+  const dots = (kode.match(/\./g) || []).length;
+  return dots;
+}
+
+function search() {
+  const q = input.value.trim().toLowerCase();
+  clearBtn.classList.toggle('visible', q.length > 0);
+
+  if (!q) {
+    statsBar.style.display = 'none';
+    results.innerHTML = `
+      <div class="welcome-state">
+        <div class="icon">📂</div>
+        <h3>349 Kode Klasifikasi Arsip Tersedia</h3>
+        <p>Ketik kata kunci di kolom pencarian untuk menemukan<br>kode klasifikasi arsip yang Anda butuhkan.</p>
+        <div class="category-chips" id="categoryChips2"></div>
+      </div>`;
+    const cc2 = document.getElementById('categoryChips2');
+    categories.forEach(cat => {
+      const chip = document.createElement('div');
+      chip.className = 'chip';
+      chip.textContent = cat;
+      chip.title = CATEGORY_LABELS[cat] || cat;
+      chip.onclick = () => { input.value = cat; input.dispatchEvent(new Event('input')); input.focus(); };
+      cc2.appendChild(chip);
+    });
+    activeFilter = 'ALL';
+    return;
+  }
+
+  let filtered = DATABASE.filter(d =>
+    d.kode.toLowerCase().includes(q) ||
+    d.keterangan.toLowerCase().includes(q)
+  );
+
+  // Build filter tabs from results
+  const catCounts = {};
+  filtered.forEach(d => {
+    const cat = d.kode.split('.')[0];
+    catCounts[cat] = (catCounts[cat] || 0) + 1;
+  });
+
+  // Apply active category filter
+  if (activeFilter !== 'ALL') {
+    filtered = filtered.filter(d => d.kode.split('.')[0] === activeFilter);
+  }
+
+  // Stats bar
+  statsBar.style.display = 'flex';
+  resultCount.innerHTML = `Ditemukan <span>${filtered.length}</span> kode klasifikasi`;
+
+  // Filter tabs
+  filterTabs.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'tab-btn' + (activeFilter === 'ALL' ? ' active' : '');
+  allBtn.textContent = `Semua (${Object.values(catCounts).reduce((a,b)=>a+b,0)})`;
+  allBtn.onclick = () => { activeFilter = 'ALL'; search(); };
+  filterTabs.appendChild(allBtn);
+  Object.entries(catCounts).forEach(([cat, count]) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (activeFilter === cat ? ' active' : '');
+    btn.textContent = `${cat} (${count})`;
+    btn.title = CATEGORY_LABELS[cat] || cat;
+    btn.onclick = () => { activeFilter = cat; search(); };
+    filterTabs.appendChild(btn);
+  });
+
+  if (filtered.length === 0) {
+    results.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🔍</div>
+        <h3>Kode tidak ditemukan</h3>
+        <p>Coba kata kunci lain atau gunakan kata yang lebih umum.</p>
+      </div>`;
+    return;
+  }
+
+  results.innerHTML = filtered.map((d, i) => {
+    const level = getLevel(d.kode);
+    const badgeClass = level === 0 ? '' : level === 1 ? ' sub' : ' sub2';
+    const cat = d.kode.split('.')[0];
+    const catLabel = CATEGORY_LABELS[cat] || cat;
+    return `
+      <div class="result-card" style="animation-delay:${Math.min(i*0.03,0.3)}s">
+        <div class="code-badge${badgeClass}">${highlight(d.kode, input.value.trim())}</div>
+        <div class="result-info">
+          <div class="result-ket">${highlight(d.keterangan, input.value.trim())}</div>
+          <div class="result-category">${catLabel}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+input.addEventListener('input', () => { activeFilter = 'ALL'; search(); });
+clearBtn.addEventListener('click', () => { input.value = ''; search(); input.focus(); });
+input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; search(); } });
+</script>
+
+</body>
+</html>
